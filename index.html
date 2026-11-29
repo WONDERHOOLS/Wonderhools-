@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WONDERHOOLS — Streetwear for everyday movement. Explore tees, outerwear and essentials.">
+  <title>WONDERHOOLS — Streetwear & Casual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#101010;--white:#fff;--paper:#f4f3ef;--muted:#777;--line:#deded9}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--black);font-family:'DM Sans',sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.announcement{background:#111;color:#fff;text-align:center;padding:10px 14px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+    .logo{font-family:'Space Grotesk',sans-serif;font-size:25px;font-weight:700;letter-spacing:-1.8px}.logo span{font-weight:500}
+    nav{display:flex;gap:32px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+    .header-actions{display:flex;align-items:center;gap:20px;font-size:11px;font-weight:700;letter-spacing:1px}.cart-btn{border:0;background:none;font-weight:700;letter-spacing:1px}
+    .hero{min-height:590px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#222}
+    .hero img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.78}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.05) 85%),linear-gradient(0deg,rgba(0,0,0,.35),transparent 55%)}
+    .hero-copy{position:relative;z-index:1;color:#fff;padding:0 7% 68px;max-width:760px}
+    .eyebrow{font-size:10px;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+    h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(54px,8vw,108px);line-height:.91;letter-spacing:-6px;margin:20px 0}
+    .hero-copy p{font-size:14px;line-height:1.7;max-width:390px;color:#e5e5e5;margin-bottom:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 25px;background:#fff;color:#111;border:1px solid #fff;font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;transition:.2s}
+    .btn:hover{background:transparent;color:#fff}.btn.dark{background:#111;color:#fff;border-color:#111}.btn.dark:hover{background:#fff;color:#111}
+    .ticker{background:#111;color:#fff;padding:15px 0;overflow:hidden;white-space:nowrap;font-family:'Space Grotesk';font-size:12px;letter-spacing:3px}
+    .ticker span{padding:0 28px}
+    section{padding:86px 7%}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px;gap:20px}
+    .kicker{font-size:10px;letter-spacing:2.5px;font-weight:800;color:#777;text-transform:uppercase}
+    h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,51px);letter-spacing:-2.5px;line-height:1;margin:10px 0 0}
+    .text-link{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid;padding-bottom:7px}
+    .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .category{height:360px;position:relative;overflow:hidden;background:#ddd;color:white}
+    .category img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .category:hover img{transform:scale(1.05)}.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 65%)}
+    .category-label{position:absolute;z-index:1;bottom:25px;left:25px}.category-label b{display:block;font-family:'Space Grotesk';font-size:29px;letter-spacing:-1px}.category-label small{font-size:9px;letter-spacing:2px}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 14px}
+    .product-image{position:relative;background:#f1f0ec;aspect-ratio: .78;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.product-card:hover .product-image img{transform:scale(1.04)}
+    .tag{position:absolute;top:12px;left:12px;background:#fff;padding:7px 9px;font-size:8px;font-weight:800;letter-spacing:1px}
+    .quick-add{position:absolute;bottom:12px;left:12px;right:12px;border:0;background:#fff;padding:13px;font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+    .product-info{padding:13px 2px}.product-info h3{font-size:12px;margin:0 0 7px;font-weight:700}.product-info p{font-size:11px;color:#777;margin:0}
+    .manifesto{background:#111;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .manifesto h2{font-size:clamp(38px,5vw,68px);line-height:.98;letter-spacing:-3px}.manifesto p{color:#bdbdbd;font-size:13px;line-height:1.9;max-width:430px}
+    .manifesto .outline{color:#fff;background:transparent;border-color:#777;margin-top:15px}
+    .editorial{display:grid;grid-template-columns:1.1fr .9fr;min-height:450px;background:var(--paper)}
+    .editorial img{width:100%;height:100%;object-fit:cover;min-height:450px}
+    .editorial-copy{padding:9%;display:flex;flex-direction:column;justify-content:center}.editorial-copy h2{font-size:clamp(38px,5vw,64px)}
+    .editorial-copy p{font-size:13px;line-height:1.9;color:#666;max-width:390px;margin:22px 0 28px}
+    .newsletter{text-align:center;background:#f4f3ef}.newsletter p{font-size:12px;color:#777}.newsletter-form{display:flex;max-width:430px;margin:25px auto 0;border-bottom:1px solid #111}.newsletter-form input{flex:1;min-width:0;border:0;background:transparent;padding:14px 4px;outline:0;font:inherit;font-size:12px}.newsletter-form button{border:0;background:transparent;font-size:10px;font-weight:800;letter-spacing:1px}
+    footer{background:#111;color:#fff;padding:50px 7% 25px}.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:45px}.footer-brand p{font-size:11px;color:#aaa;max-width:240px;line-height:1.8}.footer-links{display:flex;gap:70px}.footer-links div{display:flex;flex-direction:column;gap:12px}.footer-links b{font-size:9px;letter-spacing:2px;margin-bottom:7px}.footer-links a{font-size:11px;color:#aaa}.copyright{border-top:1px solid #333;padding-top:20px;display:flex;justify-content:space-between;color:#888;font-size:9px;letter-spacing:1px}
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}.overlay.show{display:block}.cart-drawer{position:fixed;right:-440px;top:0;height:100%;width:min(420px,100%);background:#fff;z-index:50;padding:25px;transition:right .3s;display:flex;flex-direction:column}.cart-drawer.open{right:0}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.cart-head h3{font-family:'Space Grotesk';margin:0}.close{border:0;background:none;font-size:24px}.cart-items{flex:1;overflow:auto}.cart-row{display:flex;justify-content:space-between;gap:15px;padding:18px 0;border-bottom:1px solid var(--line);font-size:12px}.cart-row button{border:0;background:none;text-decoration:underline;font-size:10px}.cart-bottom{border-top:1px solid var(--line);padding-top:18px}.cart-total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:16px;font-size:13px}.cart-bottom .btn{width:100%}.empty{font-size:12px;color:#777;padding:30px 0}
+    @media(max-width:800px){header{height:65px;padding:0 5%}nav{gap:14px}nav a:nth-child(3){display:none}.hero{min-height:550px}.hero-copy{padding:0 6% 55px}h1{letter-spacing:-3px}.categories{grid-template-columns:1fr 1fr}.category{height:280px}.category:last-child{display:none}.products{grid-template-columns:repeat(2,1fr);gap:20px 12px}section{padding:65px 5%}.manifesto{grid-template-columns:1fr;gap:20px}.editorial{grid-template-columns:1fr}.editorial img{min-height:330px;max-height:420px}.editorial-copy{padding:55px 7%}.footer-links{gap:35px}}
+    @media(max-width:480px){.logo{font-size:21px}nav{font-size:9px;gap:12px}.header-actions{gap:10px;font-size:9px}.hero{min-height:500px}.hero-copy p{font-size:12px}.categories{gap:8px}.category{height:230px}.category-label{left:14px;bottom:16px}.category-label b{font-size:22px}.section-head{align-items:start;flex-direction:column}.products{gap:15px 9px}.product-info h3{font-size:11px}.footer-links{width:100%;justify-content:space-between}.copyright{gap:15px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="announcement">FREE SHIPPING FOR ORDERS ABOVE RP 500.000 — INDONESIA</div>
+  <header>
+    <a class="logo" href="#">WONDER<span>HOOLS</span>.</a>
+    <nav><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#story">Our Story</a></nav>
+    <div class="header-actions"><a href="#contact">Contact</a><button class="cart-btn" onclick="openCart()">BAG (<span id="cart-count">0</span>)</button></div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding:0">
+      <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2000&q=85" alt="Streetwear fashion editorial">
+      <div class="hero-copy">
+        <div class="eyebrow">Independent streetwear label · Est. 2026</div>
+        <h1>MADE TO<br>MOVE.</h1>
+        <p>Everyday uniform for the ones who move differently. Street culture, timeless essentials, and a little attitude.</p>
+        <a class="btn" href="#shop">Explore collection&nbsp; ↗</a>
+      </div>
+    </section>
+    <div class="ticker"><span>WONDERHOOLS®</span> ✳ <span>EVERYDAY UNIFORM</span> ✳ <span>STREET CULTURE</span> ✳ <span>WONDERHOOLS®</span> ✳ <span>EVERYDAY UNIFORM</span></div>
+
+    <section id="collections">
+      <div class="section-head"><div><div class="kicker">Find your uniform</div><h2>THE COLLECTIONS</h2></div><a class="text-link" href="#shop">View all products ↗</a></div>
+      <div class="categories">
+        <a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="T-shirts"><div class="category-label"><small>01 / EVERYDAY ESSENTIALS</small><b>GRAPHIC TEES ↗</b></div></a>
+        <a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="Outerwear"><div class="category-label"><small>02 / LAYER UP</small><b>OUTERWEAR ↗</b></div></a>
+        <a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Casual looks"><div class="category-label"><small>03 / DAILY ROTATION</small><b>CASUAL WEAR ↗</b></div></a>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="section-head"><div><div class="kicker">Curated for daily rotation</div><h2>THE LATEST DROP</h2></div><a class="text-link" href="#contact">Need help? ↗</a></div>
+      <div class="products" id="product-grid"></div>
+    </section>
+
+    <section class="manifesto" id="story">
+      <div><div class="kicker" style="color:#aaa">Not just what you wear</div><h2>WEAR YOUR<br>OWN STORY.</h2></div>
+      <div><p>WONDERHOOLS is an independent streetwear label built around self-expression, everyday comfort, and the culture that brings people together. No rules. No uniform. Just your own way of moving.</p><a class="btn outline" href="#contact">Discover our story ↗</a></div>
+    </section>
+
+    <div class="editorial">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" alt="Streetwear editorial look">
+      <div class="editorial-copy"><div class="kicker">The wonderhools attitude</div><h2>LESS NOISE.<br>MORE YOU.</h2><p>Clean silhouettes. Strong character. Pieces made to become part of your everyday rotation.</p><a class="btn dark" href="#shop">Shop the drop ↗</a></div>
+    </div>
+
+    <section class="newsletter" id="contact">
+      <div class="kicker">Stay in the loop</div><h2>GOOD THINGS<br>ARE COMING.</h2><p>Follow our journey and be the first to know about new drops.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();alert('Terima kasih! Hubungkan form ini ke email marketing saat website dipublikasikan.');"><input type="email" placeholder="Your email address" required><button type="submit">SUBSCRIBE ↗</button></form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><a class="logo" href="#">WONDERHOOLS.</a><p>Everyday uniform for the ones who move differently. Streetwear made for your own story.</p></div>
+      <div class="footer-links"><div><b>EXPLORE</b><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#story">Our story</a></div><div><b>FOLLOW US</b><a href="#" id="instagram-link">Instagram ↗</a><a href="#contact">Contact</a><a href="#" onclick="alert('Tambahkan kebijakan toko di sini.');return false">Store policy</a></div></div>
+    </div>
+    <div class="copyright"><span>© 2026 WONDERHOOLS. ALL RIGHTS RESERVED.</span><span>MADE FOR EVERYDAY MOVEMENT.</span></div>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer"><div class="cart-head"><h3>YOUR BAG</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-items" id="cart-items"></div><div class="cart-bottom"><div class="cart-total"><span>SUBTOTAL</span><span id="cart-total">Rp0</span></div><button class="btn dark" onclick="checkout()">Checkout via WhatsApp ↗</button><p style="font-size:10px;color:#888;line-height:1.6">Checkout WhatsApp akan aktif setelah nomor toko diatur di file website.</p></div></aside>
+
+  <script>
+    // EDIT NAMA, HARGA, FOTO, DAN VARIAN PRODUK DI BAGIAN INI.
+    const products = [
+      {id:1,name:"Wonderhools Core Tee",category:"GRAPHIC TEE",price:149000,badge:"NEW DROP",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85"},
+      {id:2,name:"Everyday Oversized Tee",category:"ESSENTIALS",price:159000,badge:"BEST SELLER",image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=85"},
+      {id:3,name:"Off-Duty Hoodie",category:"OUTERWEAR",price:289000,badge:"",image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85"},
+      {id:4,name:"Daily Form Shirt",category:"CASUAL",price:199000,badge:"",image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=85"}
+    ];
+    let cart = [];
+    const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+    function renderProducts(){
+      document.getElementById("product-grid").innerHTML = products.map(p=>`
+        <article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}">${p.badge?`<span class="tag">${p.badge}</span>`:""}<button class="quick-add" onclick="addToCart(${p.id})">+ Add to bag</button></div><div class="product-info"><h3>${p.name}</h3><p>${p.category} &nbsp;·&nbsp; ${rupiah(p.price)}</p></div></article>`).join("");
+    }
+    function addToCart(id){const p=products.find(x=>x.id===id);const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});renderCart();openCart();}
+    function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart();}
+    function renderCart(){
+      document.getElementById("cart-count").textContent=cart.reduce((a,x)=>a+x.qty,0);
+      document.getElementById("cart-items").innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${x.name}</b><br><span style="color:#777">${x.qty} × ${rupiah(x.price)}</span></div><button onclick="removeItem(${x.id})">REMOVE</button></div>`).join(""):'<div class="empty">Your bag is empty. Find your everyday uniform.</div>';
+      document.getElementById("cart-total").textContent=rupiah(cart.reduce((a,x)=>a+x.price*x.qty,0));
+    }
+    function openCart(){document.getElementById("cart-drawer").classList.add("open");document.getElementById("overlay").classList.add("show");}
+    function closeCart(){document.getElementById("cart-drawer").classList.remove("open");document.getElementById("overlay").classList.remove("show");}
+    function checkout(){
+      if(!cart.length){alert("Keranjang masih kosong.");return;}
+      const phone="6281234567890"; // GANTI dengan nomor WhatsApp WONDERHOOLS, format 62...
+      if(phone==="6281234567890"){alert("Ganti nomor WhatsApp contoh di file index.html dengan nomor toko kamu terlebih dahulu.");return;}
+      const lines=cart.map(x=>`- ${x.name} (${x.qty}x) = ${rupiah(x.price*x.qty)}`).join("%0A");
+      const total=rupiah(cart.reduce((a,x)=>a+x.price*x.qty,0));
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent("Halo WONDERHOOLS, saya mau pesan:%0A"+lines+"%0ATotal: "+total)}`,"_blank");
+    }
+    renderProducts();renderCart();
+  </script>
+</body>
+</html>
