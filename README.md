@@ -1,2 +1,2 @@
-# Wonderhools-
-Wonderhools Official Store
+<img src="./banner.jpg" alt="WONDERHOOLS Streetwear">
+
